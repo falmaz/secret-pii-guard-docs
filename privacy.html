@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Secret &amp; PII Guard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="index.html">
+        <img src="assets/logo-144.png" alt="Secret &amp; PII Guard logo">
+        <span>Secret &amp; PII Guard</span>
+      </a>
+      <nav class="top-nav">
+        <a href="docs.html">Documentation</a>
+        <a href="security.html">Security</a>
+        <a class="active" href="privacy.html">Privacy</a>
+        <a href="eula.html">EULA</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective Date: December 19, 2026 · App: Secret &amp; PII Guard for Confluence</p>
+
+    <div class="callout ok">
+      <p><strong>Zero External Egress:</strong> Secret &amp; PII Guard runs 100% inside Atlassian Forge (<code>Runs on Atlassian</code>). It transmits zero customer data to external servers, uses zero third-party subprocessors outside Atlassian Cloud, and contains no analytics or telemetry beacons.</p>
+    </div>
+
+    <h2>1. Data Controller / Vendor</h2>
+    <p>
+      This Privacy Policy describes how <strong>Individual Entrepreneur Almaz Fazulzianov</strong> (Registration &amp; Tax Identification Number: <code>324088642</code>, Georgia) handles data processed by the Atlassian Marketplace app <strong>Secret &amp; PII Guard for Confluence</strong>.
+    </p>
+    <p>Privacy and support contact: <a href="mailto:ie.a.fazulzyanov@gmail.com">ie.a.fazulzyanov@gmail.com</a></p>
+
+    <h2>2. Data Processed and Stored</h2>
+    <p>To perform secret/PII scanning and page classification, the app temporarily reads Confluence Cloud page content and footer/inline comments inside Atlassian's Forge runtime using Atlassian-managed APIs. Scanning completes strictly in memory within Forge.</p>
+    <p>Only the following metadata is persisted inside your tenant's isolated Atlassian Forge Key-Value Store (<code>@forge/kvs</code>):</p>
+    <ul>
+      <li>Confluence page IDs, space IDs, comment IDs, page titles, and version numbers.</li>
+      <li>Scan timestamps, open/resolved/dismissed status, and deterministic finding hash IDs.</li>
+      <li>Rule metadata (rule ID, rule name, category, severity, location type).</li>
+      <li><strong>Masked values and sanitized snippets only</strong> (≤35% of the matched value exposed; raw secrets and raw PII are <strong>never</strong> stored or logged).</li>
+      <li>Page classification records (<code>PUBLIC</code>, <code>INTERNAL</code>, <code>CONFIDENTIAL</code>, <code>RESTRICTED</code>, lock flag, inheritance source, parent/source page ID).</li>
+      <li>Administrator settings (disabled rule IDs, allowlist regex patterns, custom regex rules, optional native Confluence classification level mappings).</li>
+    </ul>
+
+    <h2>3. Data We Do Not Collect</h2>
+    <ul>
+      <li>Raw API keys, passwords, private keys, tokens, card numbers, IBANs, SSNs, or full email addresses in storage.</li>
+      <li>External analytics, cookies, browser fingerprints, or advertising identifiers.</li>
+      <li>Any copies of Confluence pages or comments outside Atlassian Cloud.</li>
+    </ul>
+
+    <h2>4. Purpose of Processing &amp; Legal Basis</h2>
+    <p>Data is processed solely to provide the app's security scanning, redaction, audit export, and classification features requested by the Customer (performance of contract / legitimate security interest under GDPR Article 6(1)(b) and 6(1)(f)). We do not sell, rent, or share personal data for marketing purposes.</p>
+
+    <h2>5. Third-Party Subprocessors &amp; Data Residency</h2>
+    <p><strong>No external subprocessors.</strong> All compute and storage are provided solely by <strong>Atlassian Pty Ltd</strong> via Atlassian Forge infrastructure. Data residency and encryption at rest/in transit follow Atlassian Forge Cloud platform guarantees for your Confluence site.</p>
+
+    <h2>6. Retention &amp; Deletion</h2>
+    <p>App data remains strictly inside your Atlassian site's isolated Forge storage until either:</p>
+    <ul>
+      <li>You uninstall the app from your Confluence Cloud site (Atlassian deletes Forge app storage per the Forge lifecycle policy), or</li>
+      <li>You contact <a href="mailto:ie.a.fazulzyanov@gmail.com">ie.a.fazulzyanov@gmail.com</a> to request guidance on clearing stored records or exporting data.</li>
+    </ul>
+
+    <h2>7. Your Privacy Rights (GDPR / CCPA)</h2>
+    <p>Individuals in the EEA, UK, California, or other jurisdictions with data protection laws have the right to request access, correction, deletion, restriction, or portability of personal data. Because we do not hold customer data on vendor-operated servers, most requests should be directed to your Confluence site administrator first; we will assist promptly upon request at <a href="mailto:ie.a.fazulzyanov@gmail.com">ie.a.fazulzyanov@gmail.com</a>.</p>
+
+    <h2>8. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy to reflect app updates or regulatory changes. The effective date at the top of this page will always reflect the latest version.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>&copy; 2026 Individual Entrepreneur Almaz Fazulzianov (Georgia)</span>
+      <span><a href="index.html">Home</a> · <a href="eula.html">EULA</a> · <a href="support.html">Support</a></span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation — Secret &amp; PII Guard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="index.html">
+        <img src="assets/logo-144.png" alt="Secret &amp; PII Guard logo">
+        <span>Secret &amp; PII Guard</span>
+      </a>
+      <nav class="top-nav">
+        <a class="active" href="docs.html">Documentation</a>
+        <a href="security.html">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="eula.html">EULA</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>User &amp; Admin Documentation</h1>
+    <p class="meta">Secret &amp; PII Guard for Confluence Cloud (Atlassian Forge, <code>nodejs22.x</code>)</p>
+
+    <h2>1. Installation &amp; Getting Started</h2>
+    <ol>
+      <li>Install <strong>Secret &amp; PII Guard for Confluence</strong> from the Atlassian Marketplace on your Confluence Cloud site.</li>
+      <li>Open <strong>Apps → Secret &amp; PII Guard</strong> to view the Global Admin Dashboard (<em>Open Findings</em>, <em>Bulk Scan &amp; Classification</em>, and <em>Rules &amp; Settings</em>).</li>
+      <li>Run an initial <strong>Scan Space</strong> on any target space to index existing pages and comments asynchronously.</li>
+      <li>Open any published Confluence page and click the dynamic byline item below the page title (for example, <code>CONFIDENTIAL · 1 Finding</code> or <code>INTERNAL · Clean</code>) to inspect masked findings, redact, or manage classification.</li>
+    </ol>
+
+    <h2>2. Permissions Scope Justification</h2>
+    <p>Every scope in <code>manifest.yml</code> is strictly limited to Confluence Cloud APIs and Forge storage. There are <strong>zero external egress permissions</strong>.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Scope</th>
+          <th>Why It Is Required</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>read:confluence-content.summary</code></td><td>Subscribe to Confluence page and comment create/update Forge triggers.</td></tr>
+        <tr><td><code>read:page:confluence</code></td><td>Read page ADF content, titles, hierarchy (<code>parentId</code>), and version numbers for scanning and inheritance.</td></tr>
+        <tr><td><code>write:page:confluence</code></td><td>Write redacted ADF content back to Confluence when an admin clicks <em>Redact Page</em>.</td></tr>
+        <tr><td><code>read:space:confluence</code></td><td>List spaces and paginate pages during full-space bulk scans and bulk classifications.</td></tr>
+        <tr><td><code>read:comment:confluence</code></td><td>Fetch footer and inline comment ADF bodies for secret/PII scanning.</td></tr>
+        <tr><td><code>write:comment:confluence</code></td><td>Write redacted ADF content back to footer and inline comments when redacting.</td></tr>
+        <tr><td><code>read:configuration:confluence</code></td><td>Read native Confluence classification levels (optional best-effort sync on Premium/Enterprise).</td></tr>
+        <tr><td><code>storage:app</code></td><td>Persist masked findings, classification records, job statuses, and settings in isolated <code>@forge/kvs</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Built-in Detection Rules (17 Rules)</h2>
+    <p>High-noise patterns use Shannon entropy thresholds, placeholder rejection (<code>example</code>, <code>changeme</code>, <code>12345678</code>, etc.), or checksum validators to minimize false positives.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Rule ID</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Severity</th>
+          <th>Validation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>aws-access-key</code></td><td>AWS Access Key ID</td><td>Secret</td><td>Critical</td><td>Prefix + placeholder check</td></tr>
+        <tr><td><code>aws-secret-key</code></td><td>AWS Secret Access Key</td><td>Secret</td><td>Critical</td><td>Contextual + entropy ≥ 3.8</td></tr>
+        <tr><td><code>github-token</code></td><td>GitHub Access Token</td><td>Secret</td><td>Critical</td><td><code>gh[pousr]_</code> / <code>github_pat_</code></td></tr>
+        <tr><td><code>stripe-live-key</code></td><td>Stripe Live API Key</td><td>Secret</td><td>Critical</td><td><code>sk_live_</code> / <code>rk_live_</code></td></tr>
+        <tr><td><code>slack-token</code></td><td>Slack Token</td><td>Secret</td><td>Critical</td><td><code>xox[baprs]-</code> format</td></tr>
+        <tr><td><code>slack-webhook</code></td><td>Slack Webhook URL</td><td>Secret</td><td>High</td><td>Webhook URL format</td></tr>
+        <tr><td><code>openai-api-key</code></td><td>OpenAI API Key</td><td>Secret</td><td>Critical</td><td>Prefix + entropy ≥ 3.5</td></tr>
+        <tr><td><code>anthropic-api-key</code></td><td>Anthropic API Key</td><td>Secret</td><td>Critical</td><td><code>sk-ant-api03-</code> format</td></tr>
+        <tr><td><code>google-api-key</code></td><td>Google API Key</td><td>Secret</td><td>High</td><td><code>AIza</code> format</td></tr>
+        <tr><td><code>private-key-pem</code></td><td>Private Key (PEM)</td><td>Secret</td><td>Critical</td><td>RSA/EC/DSA/OPENSSH/PGP header</td></tr>
+        <tr><td><code>database-uri-creds</code></td><td>Database URI with Credentials</td><td>Secret</td><td>Critical</td><td>Dummy password filter</td></tr>
+        <tr><td><code>jwt-token</code></td><td>JSON Web Token (JWT)</td><td>Secret</td><td>High</td><td>3-segment Base64URL header</td></tr>
+        <tr><td><code>generic-secret-assignment</code></td><td>Generic Secret Assignment</td><td>Secret</td><td>High</td><td>Contextual + entropy ≥ 3.7</td></tr>
+        <tr><td><code>credit-card</code></td><td>Credit Card Number</td><td>PII</td><td>High</td><td>Luhn mod-10 checksum</td></tr>
+        <tr><td><code>iban</code></td><td>IBAN</td><td>PII</td><td>High</td><td>ISO 13616 mod-97 checksum</td></tr>
+        <tr><td><code>us-ssn</code></td><td>US Social Security Number</td><td>PII</td><td>High</td><td>Valid area/group/serial rules</td></tr>
+        <tr><td><code>email-address</code></td><td>Email Address</td><td>PII</td><td>Low</td><td>Disabled by default (toggleable)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>4. Automatic Scanning &amp; Async Queue</h2>
+    <p>Whenever a Confluence page or comment is created or updated, a Forge trigger pushes a job to the internal <code>dlp-scan-queue</code>. Full-space scans process pages in chunks of <strong>25 pages per invocation</strong> and automatically re-queue the next cursor until the entire space is scanned — avoiding Forge timeout limits on large instances.</p>
+
+    <h2>5. One-Click ADF Redaction &amp; Page History</h2>
+    <p>Clicking <strong>Redact Page</strong> (from either the Global Dashboard or page byline) fetches the latest ADF document for the page and all its footer/inline comments, clones the JSON structure preserving formatting and marks, replaces only matched secret/PII spans (for example, <code>api_key="[REDACTED:generic-secret-assignment]"</code>), and writes back version <code>N + 1</code>.</p>
+    <div class="callout warn">
+      <p><strong>Always rotate exposed keys &amp; check Page History:</strong> Confluence Cloud preserves prior page versions in <em>Page History</em>. After redacting, rotate any leaked credential at the provider and purge prior unredacted versions from Confluence Page History if required by your security policy.</p>
+    </div>
+
+    <h2>6. Bulk &amp; Inherited Page Classification</h2>
+    <ul>
+      <li><strong>Supported Levels:</strong> <code>PUBLIC</code>, <code>INTERNAL</code>, <code>CONFIDENTIAL</code>, <code>RESTRICTED</code>.</li>
+      <li><strong>Works on All Confluence Plans:</strong> Classifications are stored authoritatively in <code>@forge/kvs</code> on Free, Standard, Premium, and Enterprise sites. Where native Confluence classification levels are available and mapped, the app performs best-effort sync via REST v2.</li>
+      <li><strong>Cascade to Child Pages:</strong> From any page byline, enable <em>Cascade to all child pages</em> to propagate the selected level asynchronously down the entire page tree.</li>
+      <li><strong>Auto-Inherit on Create:</strong> Newly created child pages automatically inherit their parent page's classification.</li>
+      <li><strong>Lock Override:</strong> Toggle <em>Lock against parent inheritance</em> on sensitive sub-pages so bulk or parent cascades never overwrite them.</li>
+    </ul>
+
+    <h2>7. Custom Rules, Allowlists &amp; CSV Audit Export</h2>
+    <ul>
+      <li><strong>Allowlist Patterns:</strong> Add one regex per line (up to 200 chars each) in <em>Rules &amp; Settings</em> to suppress known safe tokens.</li>
+      <li><strong>Custom Regex Rules:</strong> Define organization-specific patterns (for example, <code>CORP_[A-Z0-9]{20}</code>) directly inside the dashboard.</li>
+      <li><strong>Zero-Egress Audit CSV:</strong> Click <strong>Export Audit CSV</strong> to generate a formula-injection-safe CSV containing page/comment locations, rule metadata, severity, status, and masked snippets — ready to copy locally without leaving Atlassian Cloud.</li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>&copy; 2026 Individual Entrepreneur Almaz Fazulzianov (Georgia)</span>
+      <span><a href="index.html">Home</a> · <a href="security.html">Security</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></span>
+    </div>
+  </footer>
+</body>
+</html>

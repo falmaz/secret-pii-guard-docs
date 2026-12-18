@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secret &amp; PII Guard for Confluence</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="index.html">
+        <img src="assets/logo-144.png" alt="Secret &amp; PII Guard logo">
+        <span>Secret &amp; PII Guard</span>
+      </a>
+      <nav class="top-nav">
+        <a href="docs.html">Documentation</a>
+        <a href="security.html">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="eula.html">EULA</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Runs on Atlassian · Zero External Egress</span>
+      <h1>Secret &amp; PII Guard for Confluence</h1>
+      <p class="lead">
+        Detect leaked API keys, credentials, private keys, and validated PII across Confluence Cloud pages and comments — plus apply bulk and inherited page classifications — with zero data leaving Atlassian Cloud.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="docs.html">Read Documentation</a>
+        <a class="btn" href="security.html">Zero-Egress Architecture</a>
+        <a class="btn" href="support.html">Contact Support</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Why Teams Install Secret &amp; PII Guard</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Zero External Egress</h3>
+          <p>Built natively on Atlassian Forge (<code>nodejs22.x</code>) with no <code>permissions.external</code> entries. Page text, comments, and findings never leave your Atlassian Cloud boundary.</p>
+        </div>
+        <div class="card">
+          <h3>17 Built-in Rules + Custom Regex</h3>
+          <p>Detects AWS, GitHub, Stripe, Slack, OpenAI, Anthropic, Google keys, PEM private keys, DB URIs, JWTs, Luhn credit cards, mod-97 IBANs, US SSNs, and optional emails — plus custom rules and allowlists.</p>
+        </div>
+        <div class="card">
+          <h3>Page + Comment Redaction</h3>
+          <p>Scans page bodies plus footer and inline comments automatically on create/update. One-click ADF redaction masks only the sensitive value while keeping surrounding text and formatting intact.</p>
+        </div>
+        <div class="card">
+          <h3>Bulk &amp; Inherited Classification</h3>
+          <p>Assign <code>PUBLIC</code>, <code>INTERNAL</code>, <code>CONFIDENTIAL</code>, or <code>RESTRICTED</code> across entire spaces or page trees. Newly created child pages auto-inherit their parent classification unless locked.</p>
+        </div>
+        <div class="card">
+          <h3>Live Dynamic Byline Status</h3>
+          <p>Confluence pages display real-time status directly beneath the page title (for example, <code>CONFIDENTIAL · 1 Finding</code> or <code>INTERNAL · Clean</code>) without opening the panel.</p>
+        </div>
+        <div class="card">
+          <h3>Masked Storage Only</h3>
+          <p>Raw secrets and raw PII are never written to storage, logs, or CSV exports. Only masked snippets (≤35% visible), finding metadata, and deterministic hashes are persisted in <code>@forge/kvs</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="callout ok">
+      <p><strong>Built for security reviews:</strong> No external databases, no third-party analytics, no subprocessors outside Atlassian Cloud, and a fraction of organization-wide enterprise DLP add-on pricing.</p>
+    </section>
+
+    <section>
+      <h2>Quick Links</h2>
+      <ul>
+        <li><a href="docs.html">Installation, Scopes &amp; Detection Rules Reference</a></li>
+        <li><a href="security.html">Security &amp; Data Residency Statement</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="eula.html">End User License Agreement (EULA)</a></li>
+        <li><a href="support.html">Support Channels &amp; Response SLA</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>&copy; 2026 Individual Entrepreneur Almaz Fazulzianov (Georgia)</span>
+      <span><a href="privacy.html">Privacy</a> · <a href="eula.html">EULA</a> · <a href="support.html">Support</a></span>
+    </div>
+  </footer>
+</body>
+</html>

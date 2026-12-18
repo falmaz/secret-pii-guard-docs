@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security &amp; Data Residency — Secret &amp; PII Guard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="index.html">
+        <img src="assets/logo-144.png" alt="Secret &amp; PII Guard logo">
+        <span>Secret &amp; PII Guard</span>
+      </a>
+      <nav class="top-nav">
+        <a href="docs.html">Documentation</a>
+        <a class="active" href="security.html">Security</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="eula.html">EULA</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Security &amp; Data Residency</h1>
+    <p class="meta">Architecture Statement · Secret &amp; PII Guard for Confluence</p>
+
+    <h2>1. Zero External Egress (<code>Runs on Atlassian</code>)</h2>
+    <p>Secret &amp; PII Guard declares <strong>no</strong> <code>permissions.external</code> or <code>permissions.fetch</code> entries in its Forge manifest. Every line of scanning, redaction, classification, and CSV export runs exclusively inside Atlassian's serverless Forge runtime (<code>nodejs22.x</code>). Before every deployment, an automated static egress guard verifies zero external URLs, zero raw <code>fetch()</code> calls, and zero third-party HTTP clients exist in the app codebase.</p>
+
+    <h2>2. No Raw Secret Persistence</h2>
+    <ul>
+      <li>The core finding data structure intentionally omits any <code>rawValue</code> field.</li>
+      <li>Stored masked values expose at most 35% of matched characters, and snippets replace the matched span before leaving memory.</li>
+      <li>Finding identifiers use deterministic FNV-1a 64-bit hashes — never raw secrets.</li>
+    </ul>
+
+    <h2>3. Storage, Encryption &amp; Data Residency</h2>
+    <ul>
+      <li><strong>Hosting &amp; Compute:</strong> 100% Atlassian Forge (zero vendor-managed servers or databases).</li>
+      <li><strong>Storage:</strong> Atlassian-managed <code>@forge/kvs</code>, logically isolated per Confluence installation.</li>
+      <li><strong>Encryption:</strong> TLS 1.2+ in transit and Atlassian Cloud encryption at rest.</li>
+      <li><strong>Data Residency:</strong> Managed by Atlassian Forge Cloud data residency for your site.</li>
+    </ul>
+
+    <h2>4. Hardening Controls</h2>
+    <ul>
+      <li>Strict TypeScript compilation across the scanner engine and Confluence app.</li>
+      <li>CSV formula-injection neutralization (prefixes leading <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, tab, and CR characters on export).</li>
+      <li>Safe custom regex guards (length cap + try/catch compilation) to prevent invalid admin patterns from crashing scans.</li>
+      <li>Fail-closed license enforcement in production (<code>PRODUCTION</code> requires an active Atlassian Marketplace license).</li>
+    </ul>
+
+    <h2>5. Vulnerability Disclosure</h2>
+    <p>If you discover a potential security issue in Secret &amp; PII Guard, email <a href="mailto:ie.a.fazulzyanov@gmail.com">ie.a.fazulzyanov@gmail.com</a> with the subject <code>[Security] Secret &amp; PII Guard</code>. Please do <strong>not</strong> include raw production secrets in your report. We acknowledge valid security reports within 1 business day.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>&copy; 2026 Individual Entrepreneur Almaz Fazulzianov (Georgia)</span>
+      <span><a href="index.html">Home</a> · <a href="docs.html">Documentation</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></span>
+    </div>
+  </footer>
+</body>
+</html>
