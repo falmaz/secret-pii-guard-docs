@@ -25,7 +25,7 @@
 
   <main class="container">
     <h1>Security &amp; Data Residency</h1>
-    <p class="meta">Architecture Statement · Secret &amp; PII Guard for Confluence</p>
+    <p class="meta">Architecture Statement · Secret &amp; PII Guard (Confluence Cloud &amp; Jira / JSM Cloud)</p>
 
     <h2>1. Zero External Egress (<code>Runs on Atlassian</code>)</h2>
     <p>Secret &amp; PII Guard declares <strong>no</strong> <code>permissions.external</code> or <code>permissions.fetch</code> entries in its Forge manifest. Every line of scanning, redaction, classification, and CSV export runs exclusively inside Atlassian's serverless Forge runtime (<code>nodejs22.x</code>). Before every deployment, an automated static egress guard verifies zero external URLs, zero raw <code>fetch()</code> calls, and zero third-party HTTP clients exist in the app codebase.</p>

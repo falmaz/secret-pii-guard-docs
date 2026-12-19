@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jira &amp; JSM Documentation — Secret &amp; PII Guard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="index.html">
+        <img src="assets/logo-144.png" alt="Secret &amp; PII Guard logo">
+        <span>Secret &amp; PII Guard</span>
+      </a>
+      <nav class="top-nav">
+        <a href="docs.html">Confluence Docs</a>
+        <a class="active" href="jira-docs.html">Jira &amp; JSM Docs</a>
+        <a href="security.html">Security</a>
+        <a href="jira-privacy.html">Jira Privacy</a>
+        <a href="jira-eula.html">Jira EULA</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Secret &amp; PII Guard for Jira &amp; JSM — Documentation</h1>
+    <p class="meta">Jira Cloud &amp; Jira Service Management Cloud (Atlassian Forge, <code>nodejs22.x</code>)</p>
+
+    <h2>1. Installation &amp; Getting Started</h2>
+    <ol>
+      <li>Install <strong>Secret &amp; PII Guard for Jira &amp; JSM</strong> from the Atlassian Marketplace on your Jira Cloud site.</li>
+      <li>Open <strong>Jira Settings → Apps → Secret &amp; PII Guard</strong> for the Admin Dashboard (<em>Open Findings</em>, <em>Bulk Project Scan</em>, and <em>Rules &amp; JSM Auto-Redact</em>).</li>
+      <li>Run an initial <strong>Scan Project</strong> job to index existing issues and comments asynchronously via token-paginated JQL (<code>POST /rest/api/3/search/jql</code>).</li>
+      <li>Open any Jira issue or JSM ticket to inspect the <strong>Secret &amp; PII Guard</strong> issue panel, re-scan, or trigger 1-click redaction.</li>
+    </ol>
+
+    <h2>2. Permissions Scope Justification</h2>
+    <p>Strictly limited to Jira Cloud REST APIs and isolated Forge storage. <strong>Zero external egress permissions.</strong></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Scope</th>
+          <th>Why It Is Required</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>read:jira-work</code></td><td>Read issue summaries, descriptions (ADF), comments (ADF), project metadata, and trigger payloads for scanning.</td></tr>
+        <tr><td><code>write:jira-work</code></td><td>Write redacted summaries, descriptions, and comments back when an admin clicks <em>Redact Issue</em> or enables JSM auto-redaction.</td></tr>
+        <tr><td><code>storage:app</code></td><td>Persist masked finding metadata, job statuses, and admin settings exclusively inside isolated <code>@forge/kvs</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. JSM Customer-Submitted Auto-Redaction</h2>
+    <p>In <em>Rules &amp; JSM Auto-Redact</em>, enable <strong>Auto-redact customer-submitted secrets &amp; PII in Jira Service Management (JSM) projects</strong> (and optionally list extra Jira project keys such as <code>SEC, OPS</code>). Whenever a new issue is created, updated, or commented on inside those projects, the async queue automatically detects and redacts leaked credentials in place.</p>
+    <div class="callout warn">
+      <p><strong>Always rotate exposed keys &amp; check Jira History:</strong> Updating a Jira field or comment replaces the live value, but Jira Cloud retains previous values inside issue History/changelog and any already-sent email notifications. Rotate exposed credentials immediately at the provider.</p>
+    </div>
+
+    <h2>4. Built-in Detection Rules (17 Rules)</h2>
+    <p>Shares the exact zero-dependency <code>@atlassian-dlp/scanner-core</code> engine used by Confluence: AWS Access/Secret Keys, GitHub PATs, Stripe live keys, Slack tokens &amp; webhooks, OpenAI &amp; Anthropic API keys, Google API keys, PEM private keys, database URIs with non-placeholder credentials, JWTs, generic secret assignments, Luhn-validated credit cards, mod-97 IBANs, valid US SSNs, and toggleable email addresses (off by default).</p>
+
+    <h2>5. Bulk Project Scanning &amp; CSV Export</h2>
+    <ul>
+      <li><strong>Chunked Token Pagination:</strong> Uses Jira REST v3 <code>POST /rest/api/3/search/jql</code> with <code>nextPageToken</code> in batches of 25 issues per Forge invocation — handles large projects without timeout failures.</li>
+      <li><strong>Zero-Egress Audit CSV:</strong> Formula-injection-safe CSV export listing <code>issueKey</code>, <code>projectKey</code>, <code>isServiceManagement</code>, <code>locationType</code>, <code>commentId</code>, rule, severity, status, and masked snippets only.</li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>&copy; 2026 Individual Entrepreneur Almaz Fazulzianov (Georgia)</span>
+      <span><a href="index.html">Home</a> · <a href="security.html">Security</a> · <a href="jira-privacy.html">Privacy</a> · <a href="jira-eula.html">EULA</a> · <a href="support.html">Support</a></span>
+    </div>
+  </footer>
+</body>
+</html>

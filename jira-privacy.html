@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Secret &amp; PII Guard for Jira &amp; JSM</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="index.html">
+        <img src="assets/logo-144.png" alt="Secret &amp; PII Guard logo">
+        <span>Secret &amp; PII Guard</span>
+      </a>
+      <nav class="top-nav">
+        <a href="jira-docs.html">Jira &amp; JSM Docs</a>
+        <a href="security.html">Security</a>
+        <a class="active" href="jira-privacy.html">Privacy</a>
+        <a href="jira-eula.html">EULA</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Privacy Policy — Jira &amp; JSM</h1>
+    <p class="meta">Effective Date: December 19, 2026 · App: Secret &amp; PII Guard for Jira &amp; JSM</p>
+
+    <div class="callout ok">
+      <p><strong>Zero External Egress:</strong> Secret &amp; PII Guard for Jira &amp; JSM runs 100% inside Atlassian Forge (<code>Runs on Atlassian</code>). Zero customer data leaves Atlassian Cloud, with zero external servers, zero analytics beacons, and zero third-party subprocessors outside Atlassian Pty Ltd.</p>
+    </div>
+
+    <h2>1. Data Controller / Vendor</h2>
+    <p><strong>Individual Entrepreneur Almaz Fazulzianov</strong> (Registration &amp; Tax ID: <code>324088642</code>, Georgia). Contact: <a href="mailto:ie.a.fazulzyanov@gmail.com">ie.a.fazulzyanov@gmail.com</a>.</p>
+
+    <h2>2. Data Processed and Stored</h2>
+    <p>Issue summaries, descriptions, and comments are scanned strictly in memory inside Atlassian Forge. Only the following metadata is stored in your site's isolated <code>@forge/kvs</code>:</p>
+    <ul>
+      <li>Issue IDs, issue keys, project keys, issue summaries, JSM flag (<code>isServiceManagement</code>), and comment IDs.</li>
+      <li>Scan timestamps, open/resolved/dismissed status, auto-redacted counters, and deterministic FNV-1a finding hash IDs.</li>
+      <li>Rule metadata (rule ID, name, category, severity, location type).</li>
+      <li><strong>Masked values and sanitized snippets only</strong> (≤35% visible; raw secrets and raw PII are <strong>never</strong> stored or logged).</li>
+      <li>Admin settings (disabled rules, allowlist regex patterns, custom regex rules, JSM auto-redact toggle, and extra auto-redact project keys).</li>
+    </ul>
+
+    <h2>3. Data Residency, Retention &amp; Deletion</h2>
+    <p>All compute and storage remain exclusively inside Atlassian Forge Cloud infrastructure. Data residency follows Atlassian Forge hosting for your Jira site. Stored app data is deleted when the app is uninstalled per the Atlassian Forge lifecycle policy or upon request at <a href="mailto:ie.a.fazulzyanov@gmail.com">ie.a.fazulzyanov@gmail.com</a>.</p>
+
+    <h2>4. GDPR / CCPA Rights</h2>
+    <p>We do not sell or share personal data and operate solely as a processor/service provider inside Atlassian Cloud. Requests for access, correction, deletion, or export should be directed to your Jira administrator first or to <a href="mailto:ie.a.fazulzyanov@gmail.com">ie.a.fazulzyanov@gmail.com</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>&copy; 2026 Individual Entrepreneur Almaz Fazulzianov (Georgia)</span>
+      <span><a href="index.html">Home</a> · <a href="jira-eula.html">EULA</a> · <a href="support.html">Support</a></span>
+    </div>
+  </footer>
+</body>
+</html>
